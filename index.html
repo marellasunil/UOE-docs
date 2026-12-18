@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Universal Observability Engine — Define once. Observe anywhere.</title>
-<meta name="description" content="An open-source initiative to make observability queries, dashboards, alerts and configurations portable across platforms through a common semantic representation.">
+<meta name="description" content="An independent, community-driven initiative to make observability queries, dashboards, alerts and configurations portable across platforms through a common semantic representation.">
 <meta name="theme-color" content="#101a22">
 <meta property="og:title" content="Universal Observability Engine">
 <meta property="og:description" content="Define once. Observe anywhere. Help build vendor-neutral observability interoperability.">
@@ -32,12 +32,12 @@
 <p class="stage"><span class="dot"></span> Early-stage project · Specification and design</p></div>
 <div class="engine" aria-label="Proposed UOE translation architecture">
 <div class="engine-head"><strong>UOE / architecture</strong><span>PROPOSED</span></div>
-<p class="caption">Source platforms</p><div class="vendorgrid"><div class="vendor">Splunk</div><div class="vendor">Datadog</div><div class="vendor">Dynatrace</div></div>
+<p class="caption">Source platforms</p><div class="vendorgrid"><div class="vendor">Platform A</div><div class="vendor">Platform B</div><div class="vendor">Platform C</div></div>
 <div class="flow">Parse & normalize</div>
 <div class="ir"><strong>UOE Intermediate Representation</strong><span>Typed, vendor-neutral semantic model</span><div class="chips"><span>Queries</span><span>Dashboards</span><span>Alerts</span><span>Pipelines</span></div></div>
 <div class="flow">Compile & validate</div>
-<p class="caption">Target platforms</p><div class="vendorgrid"><div class="vendor">Grafana</div><div class="vendor">Prometheus</div><div class="vendor">Elastic</div></div>
-<p class="engine-note">Illustrative integrations. Platform support will be introduced incrementally.</p>
+<p class="caption">Target platforms</p><div class="vendorgrid"><div class="vendor">Platform D</div><div class="vendor">Platform E</div><div class="vendor">Platform F</div></div>
+<p class="engine-note">Conceptual architecture. Specific platform integrations will be announced after validation.</p>
 </div></div></div>
 <section id="architecture"><div class="wrap">
 <div class="sectionhead"><div><p class="eyebrow">The approach</p><h2>One representation.<br>Many destinations.</h2></div><p>Migration should preserve what an observability resource means, not just translate its syntax. UOE aims to make that intent explicit and testable.</p></div>
@@ -47,17 +47,17 @@
 <article class="feature"><div class="symbol" aria-hidden="true">✓ →</div><h3>Compile & verify</h3><p>Generate target resources and surface exact, approximate or unsupported mappings. Validate behavior before migration.</p></article>
 </div></div></section>
 <section id="example"><div class="wrap">
-<div class="sectionhead"><div><p class="eyebrow">A design example</p><h2>Translate the intent,<br>not just the query.</h2></div><p>This illustrative metric query shows how a typed intermediate representation could bridge SignalFlow and PromQL.</p></div>
-<div class="demo"><div class="demohead"><strong>Metric query: request latency by service</strong><span>Illustration only · Not a live compiler</span></div>
-<div class="codegrid"><div class="codepanel"><h3><b>01</b> SignalFlow</h3><pre>data('request.latency')
-  .mean(by=['service'])
-  .publish()</pre></div><div class="codepanel"><h3><b>02</b> UOE IR (concept)</h3><pre><span class="kw">kind:</span> MetricQuery
+<div class="sectionhead"><div><p class="eyebrow">A design example</p><h2>Translate the intent,<br>not just the query.</h2></div><p>This illustrative example shows how UOE could preserve the intent of a metric query across different configuration formats.</p></div>
+<div class="demo"><div class="demohead"><strong>Metric query: request latency by service</strong><span>Conceptual pseudocode · Not executable</span></div>
+<div class="codegrid"><div class="codepanel"><h3><b>01</b> Source format A</h3><pre>FETCH request.latency
+GROUP BY service
+AGGREGATE mean</pre></div><div class="codepanel"><h3><b>02</b> UOE IR (concept)</h3><pre><span class="kw">kind:</span> MetricQuery
 <span class="kw">metric:</span> request.latency
 <span class="kw">aggregation:</span>
   function: mean
-  groupBy: [service]</pre></div><div class="codepanel"><h3><b>03</b> PromQL</h3><pre>avg by (service) (
-  request_latency
-)</pre></div></div>
+  groupBy: [service]</pre></div><div class="codepanel"><h3><b>03</b> Target format B</h3><pre>SELECT mean(latency)
+FROM requests
+GROUP BY service</pre></div></div>
 <div class="caution">Requires equivalent metric data, units, dimensions and rollup/evaluation semantics. UOE must report any mismatch rather than assume equivalence.</div></div>
 </div></section>
 <section id="scope"><div class="wrap">
@@ -71,7 +71,7 @@
 <div class="sectionhead"><div><p class="eyebrow">Roadmap</p><h2>Build the foundation first.</h2></div><p>Planned milestones, not delivery commitments. Community feedback will shape the specification and supported capabilities.</p></div>
 <div class="roadmap">
 <article class="road"><span class="state">CURRENT FOCUS</span><h3>Open specification</h3><p>Define the typed IR, semantic contracts, adapter interfaces and migration diagnostics.</p></article>
-<article class="road"><span class="state">PLANNED</span><h3>Compiler MVP</h3><p>Implement a narrow SignalFlow ↔ PromQL subset, CLI and golden test fixtures.</p></article>
+<article class="road"><span class="state">PLANNED</span><h3>Compiler MVP</h3><p>Implement a narrow, verified subset of metric-query translation, a CLI and reproducible test fixtures.</p></article>
 <article class="road"><span class="state">PLANNED</span><h3>Verification & expansion</h3><p>Evaluate semantic equivalence, add dashboards and alerts, expand the adapter ecosystem and explore AI-assisted translation.</p></article>
 </div></div></section>
 <section id="contribute"><div class="wrap contribute">
